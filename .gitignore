@@ -1,0 +1,11 @@
+dist/
+portable/
+*.exe
+*.ini
+*.zip
+*.pdb
+*.user
+tests/results.txt
+.vs/
+.vscode/
+Thumbs.db

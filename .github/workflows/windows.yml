@@ -1,0 +1,27 @@
+name: Windows build
+on: [push, pull_request, workflow_dispatch]
+permissions:
+  contents: read
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Compile portable app and tests
+        shell: cmd
+        run: build.cmd test
+      - name: Check settings and layout
+        shell: cmd
+        run: dist\Check.exe --smoke
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ReadingRuler-Windows
+          path: |
+            dist/ReadingRuler.exe
+            README.md
+            LICENSE
+            settings.png
+            demo.png
+            logo.png
+          if-no-files-found: error
+
