@@ -1,0 +1,59 @@
+<UserControl x:Class="LakeScene" x:ClassModifier="internal"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml" Width="346" Height="136" Focusable="False">
+ <UserControl.Resources>
+  <PathGeometry x:Key="Pine">M10,0 L5,15 7,14 2,24 6,23 0,35 9,33 9,40 11,40 11,33 20,35 14,23 18,24 13,14 15,15 Z</PathGeometry>
+  <Style TargetType="Path" x:Key="Tree">
+   <Setter Property="Data" Value="{StaticResource Pine}"/>
+   <Setter Property="Stretch" Value="Fill"/>
+   <Setter Property="Fill" Value="#0B424B"/>
+  </Style>
+ </UserControl.Resources>
+ <Canvas Width="346" Height="136" Clip="M0,136 V17 Q0,0 17,0 H329 Q346,0 346,17 V136 Z">
+  <Rectangle Width="346" Height="136">
+   <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#9EDADB" Offset="0"/><GradientStop Color="#FEE6BE" Offset=".51"/><GradientStop Color="#FFEACC" Offset="1"/>
+   </LinearGradientBrush></Rectangle.Fill>
+  </Rectangle>
+  <Rectangle x:Name="NightSky" Width="346" Height="136" Visibility="Hidden">
+   <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#173054" Offset="0"/><GradientStop Color="#617F9C" Offset=".54"/><GradientStop Color="#FEB297" Offset="1"/>
+   </LinearGradientBrush></Rectangle.Fill>
+  </Rectangle>
+  <Path Fill="#60FFFFFF" Data="M0 29 L43 29 60 31 30 32 0 32Z M132 26 L150 25 197 26 162 27Z M158 47 L202 44 227 47Z"/>
+  <Ellipse Width="70" Height="70" Canvas.Left="75" Canvas.Top="7" Fill="#29FFF4B8"/>
+  <Ellipse Width="54" Height="54" Canvas.Left="83" Canvas.Top="15" Fill="#54FFF2CC"/>
+  <Ellipse Width="39" Height="39" Canvas.Left="90" Canvas.Top="23" Fill="#FFFFE7"/>
+  <Path Fill="#9EBFC1" Data="M0,62 L43,40 82,61 98,58 129,65 170,47 189,53 224,36 254,46 310,31 346,47 V90 H0 Z"/>
+  <Path Fill="#6BA8AC" Data="M0,38 L32,50 47,49 86,70 112,74 139,71 166,58 201,49 214,51 232,56 277,39 310,55 346,53 V83 H0 Z"/>
+  <Path Fill="#46878E" Data="M0,46 L33,56 49,66 107,79 152,80 200,66 230,64 272,53 289,48 346,33 V89 H0 Z"/>
+  <Path Fill="#255E6B" Data="M0,57 L34,66 68,78 92,82 0,83 Z M346,42 L315,50 293,62 267,65 247,74 207,80 178,82 346,84 Z"/>
+  <Rectangle Width="346" Height="56" Canvas.Top="80">
+   <Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0,1">
+    <GradientStop Color="#B8E5DB" Offset="0"/><GradientStop Color="#67B7B6" Offset=".55"/><GradientStop Color="#3D929F" Offset="1"/>
+   </LinearGradientBrush></Rectangle.Fill>
+  </Rectangle>
+  <Path Fill="#A9FFE7AB" Data="M78 80 H150 L129 82 88 83Z M92 85 H127 L109 87Z M75 89 H123 L92 90Z M89 92 H138 L116 94Z M97 97 H121 L102 99Z M81 102 H127 L118 104Z M99 110 H124 L108 112Z M91 118 H134 L112 119Z"/>
+  <Path Fill="#88387780" Data="M0,80 H84 L46,83 78,92 0,88Z M213,80 H346 V105 L277,99 311,96 252,91 294,88Z"/>
+  <Path Stroke="#89E6FFF7" StrokeThickness=".9" Data="M141 86 H162 M171 87 H221 M49 95 H74 M131 98 H160 M219 100 H261 M11 104 H93 M262 106 H290 M73 109 H92 M127 114 H165 M140 124 H228 M253 119 H266 M31 123 H86 M105 129 H125"/>
+  <Path Stroke="#25484C" StrokeThickness="1.3" StrokeLineJoin="Round" StrokeStartLineCap="Round" StrokeEndLineCap="Round" Data="M147 38 q5 -2 9 2 q3 -6 9 -6 M173 17 q3 -1 6 2 q2 -4 5 -4 M58 25 q3 -1 6 2 q1 -4 5 -4"/>
+  <Path Fill="#5E246676" Data="M162,109 Q202,106 214,110 L194,111 202,115 177,115 188,112Z"/>
+  <Path Fill="#164858" Data="M167,102 L207,102 201,108 H175 Z"/>
+  <Path Stroke="#204D56" StrokeThickness="1.3" Data="M189 102 V64"/>
+  <Path Fill="#FFF5D5" Data="M187 68 L187 99 H171 Q183 84 187 68Z"/>
+  <Path Fill="#F09A5E" Data="M191 73 L204 99 H191Z"/>
+  <Path Fill="#F98854" Data="M190 64 L199 66 190 68Z"/>
+  <Path Fill="#1A6369" Data="M0 74 Q17 82 36 83 L78 97 0 98Z M346 74 Q315 85 290 87 L248 94 346 94Z"/>
+  <Path Fill="#104F56" Data="M0 90 Q23 108 55 113 L102 125 142 136 H0Z M346 88 L318 99 296 114 272 117 241 129 205 136 H346Z"/>
+  <Path Style="{StaticResource Tree}" Width="47" Height="90" Canvas.Left="-13" Canvas.Top="28"/>
+  <Path Style="{StaticResource Tree}" Width="34" Height="65" Canvas.Left="15" Canvas.Top="54"/>
+  <Path Style="{StaticResource Tree}" Width="20" Height="46" Canvas.Left="39" Canvas.Top="72"/>
+  <Path Style="{StaticResource Tree}" Width="16" Height="30" Canvas.Left="56" Canvas.Top="94"/>
+  <Path Style="{StaticResource Tree}" Width="41" Height="89" Canvas.Left="320" Canvas.Top="27"/>
+  <Path Style="{StaticResource Tree}" Width="32" Height="61" Canvas.Left="294" Canvas.Top="60"/>
+  <Path Style="{StaticResource Tree}" Width="24" Height="46" Canvas.Left="274" Canvas.Top="80"/>
+  <Path Style="{StaticResource Tree}" Width="13" Height="27" Canvas.Left="259" Canvas.Top="102"/>
+  <Path Fill="#0A3740" Data="M0 93 L38 115 56 116 96 136 H0Z M346 88 L325 105 297 120 274 123 241 136 H346 Z"/>
+  <Rectangle x:Name="Dusk" Width="346" Height="136" Fill="#48001936" Visibility="Hidden"/>
+ </Canvas>
+</UserControl>

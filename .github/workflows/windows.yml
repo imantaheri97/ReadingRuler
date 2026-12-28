@@ -13,15 +13,15 @@ jobs:
       - name: Check settings and layout
         shell: cmd
         run: dist\Check.exe --smoke
+      - name: Stage portable package
+        shell: pwsh
+        run: |
+          New-Item -ItemType Directory -Path dist/package/Fonts -Force | Out-Null
+          Copy-Item dist/ReadingRuler.exe,README.md,CHANGELOG.md,LICENSE,logo.png,settings.png,night.png -Destination dist/package
+          Copy-Item Fonts/OFL.txt -Destination dist/package/Fonts
       - uses: actions/upload-artifact@v4
         with:
           name: ReadingRuler-Windows
-          path: |
-            dist/ReadingRuler.exe
-            README.md
-            LICENSE
-            settings.png
-            demo.png
-            logo.png
+          path: dist/package/
           if-no-files-found: error
 

@@ -1,0 +1,46 @@
+<Project ToolsVersion="4.0" DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <PropertyGroup>
+    <TargetFrameworkVersion>v4.6</TargetFrameworkVersion>
+    <!-- The Windows inbox compiler can build directly against the installed framework. -->
+    <_TargetFrameworkDirectories Condition="'$(MSBuildToolsVersion)'=='4.0'">$(MSBuildToolsPath)\;$(MSBuildToolsPath)\WPF\</_TargetFrameworkDirectories>
+    <_FullFrameworkReferenceAssemblyPaths>$(_TargetFrameworkDirectories)</_FullFrameworkReferenceAssemblyPaths>
+    <OutputType>WinExe</OutputType>
+    <AssemblyName>ReadingRuler</AssemblyName>
+    <ApplicationIcon>eye.ico</ApplicationIcon>
+    <ApplicationManifest>app.manifest</ApplicationManifest>
+    <OutputPath>dist\</OutputPath>
+    <IntermediateOutputPath>dist\obj\$(AssemblyName)\</IntermediateOutputPath>
+    <Optimize>true</Optimize>
+    <CodePage>65001</CodePage>
+    <PlatformTarget>x86</PlatformTarget>
+    <DebugType>none</DebugType>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(RunChecks)'=='true'">
+    <AssemblyName>Check</AssemblyName>
+    <IntermediateOutputPath>dist\obj\Check\</IntermediateOutputPath>
+    <OutputType>Exe</OutputType>
+    <StartupObject>Check</StartupObject>
+  </PropertyGroup>
+  <ItemGroup>
+    <Reference Include="System"/>
+    <Reference Include="System.Core"/>
+    <Reference Include="System.Drawing"/>
+    <Reference Include="System.Windows.Forms"/>
+    <Reference Include="System.Xaml"/>
+    <Reference Include="WindowsBase"/>
+    <Reference Include="PresentationCore"/>
+    <Reference Include="PresentationFramework"/>
+    <Reference Include="WindowsFormsIntegration"/>
+    <Reference Include="System.Xml"/>
+    <Reference Include="UIAutomationProvider" Condition="'$(RunChecks)'=='true'"/>
+    <Reference Include="UIAutomationTypes" Condition="'$(RunChecks)'=='true'"/>
+    <Compile Include="Ruler.cs"/>
+    <Compile Include="ReadingOptions.cs"/>
+    <Compile Include="SettingsWindow.xaml.cs"/>
+    <Page Include="SettingsWindow.xaml"/>
+    <Page Include="Landscape.xaml"/>
+    <Compile Include="tests\Check.cs" Condition="'$(RunChecks)'=='true'"/>
+    <Resource Include="Fonts\Vazirmatn-Regular.ttf;Fonts\Vazirmatn-Bold.ttf;Fonts\OFL.txt;logo.png;eye.ico"/>
+  </ItemGroup>
+  <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets"/>
+</Project>

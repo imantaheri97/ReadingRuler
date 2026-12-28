@@ -4,3 +4,5 @@
 *.png binary
 *.ico binary
 *.pdf binary
+*.ttf binary
+*.xaml text eol=lf
